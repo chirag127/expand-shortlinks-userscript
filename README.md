@@ -37,9 +37,29 @@ Tampermonkey/Violentmonkey/ScriptCat menu (puzzle-piece → this script name):
 
 ## Known limitations
 
-- Some shorteners (e.g. `t.co`) require a real `User-Agent` or reject HEAD; those may fall back to showing `(no redirect)`. Cache lets you retry cheaply.
+- Some shorteners (e.g. `t.co`) require a real `User-Agent` or reject HEAD; those may show `(no redirect)`. The script uses HEAD on every hop; there is no GET fallback yet. Cache lets you retry cheaply.
 - `@connect *` grants the script network access to any host — required so redirect chains crossing arbitrary domains resolve. Review before installing if that's a concern.
 - No tooltip on touch devices (no hover event).
+
+## Development
+
+Single file, no build or dependencies. Edit `expand-shortlinks.user.js`, bump `@version`, push to `main`.
+
+Offline syntax check:
+
+```sh
+node --check expand-shortlinks.user.js
+```
+
+There are no automated tests. Test by hovering a shortlink with the script installed.
+
+## Project layout
+
+| Path | Purpose |
+|---|---|
+| `expand-shortlinks.user.js` | The userscript |
+| `okf/` | Knowledge bundle (architecture, commands, decisions) |
+| `LICENSE` | MIT |
 
 ## License
 
