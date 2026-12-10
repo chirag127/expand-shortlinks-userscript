@@ -63,4 +63,4 @@ There are no automated tests. Test by hovering a shortlink with the script insta
 
 ## License
 
-MIT. See [LICENSE](../../LICENSE).
+MIT. See [LICENSE](LICENSE).
